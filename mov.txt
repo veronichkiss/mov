@@ -1,0 +1,54 @@
+package main
+
+import (
+	"fmt"
+	"os"
+
+	"movie-tracker/internal/storage"
+	"movie-tracker/internal/ui"
+)
+
+func main() {
+	st, err := storage.Load()
+	if err != nil {
+		fmt.Printf(" Ошибка загрузки данных: %v\n", err)
+		os.Exit(1)
+	}
+
+	fmt.Println(" Добро пожаловать в Трекер фильмов и сериалов!")
+
+	for {
+		ui.ShowMenu()
+		choice, err := ui.ReadLine()
+		if err != nil {
+			fmt.Println("\n До свидания!")
+			break
+		}
+
+		switch choice {
+		case "1":
+			// 1. Добавить фильм или сериал
+			ui.AddMedia(st)
+
+		case "2":
+			// 2. Отметить как просмотренное
+			ui.HandleWatch(st)
+
+		case "3":
+			// 3. Удалить запись
+			ui.HandleDelete(st)
+
+		case "4":
+			// 4. Показать список
+			ui.ListMedia(st)
+
+		case "5":
+			// 5. Выход
+			ui.HandleExit(st)
+			return
+
+		default:
+			fmt.Println(" Пожалуйста, введите число от 1 до 5.")
+		}
+	}
+}
